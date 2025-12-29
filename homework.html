@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Úkoly | Bakaláři Pro</title>
+    
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/pages/homework.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+<body>
+    <div id="app-layout">
+        <div id="nav-placeholder"></div>
+
+        <main class="content">
+            <header class="top-header">
+                <h2>Domácí úkoly</h2>
+                <div class="header-actions">
+                     <button class="refresh-btn-icon" onclick="loadHomeworks()">
+                        <i class='bx bx-refresh'></i>
+                    </button>
+                </div>
+            </header>
+
+            <div class="hw-controls">
+                <div class="segmented-control">
+                    <button class="seg-btn active" onclick="setFilter('active', this)">Aktuální</button>
+                    <button class="seg-btn" onclick="setFilter('all', this)">Vše</button>
+                </div>
+            </div>
+
+            <div class="hw-list" id="homeworkList">
+                <div class="loader-placeholder">Načítání úkolů...</div>
+            </div>
+
+        </main>
+    </div>
+
+    <div id="hwModal" class="modal hidden">
+        <div class="modal-content hw-modal-content">
+            <div class="modal-header-row">
+                <h2 id="modalSubject">Detail úkolu</h2>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="modalDescription" class="hw-description-box">...</div>
+                <div id="modalAttachments" class="hw-attachments"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script src="js/pages/homework.js"></script>
+</body>
+</html>

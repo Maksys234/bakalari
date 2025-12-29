@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bakaláři Pro | Next Gen</title>
+    
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/pages/landing.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+<body>
+
+    <div class="background-glows">
+        <div class="glow-blob blob-1"></div>
+        <div class="glow-blob blob-2"></div>
+    </div>
+
+    <div class="landing-container">
+        
+        <div class="landing-info">
+            <div class="brand-badge">Bakaláři Pro v1.0</div>
+            <h1>Tvoje škola.<br>Tvůj <span class="text-gradient">Upgrade.</span></h1>
+            <p class="hero-desc">
+                Oficiální systém je pomalý a zastaralý. Vytvořili jsme nástroj, který ti dá superschopnosti: 
+                analytiku známek, predikce výsledků a bleskurychlý rozvrh.
+            </p>
+
+            <div class="features-list">
+                <div class="feature-item">
+                    <i class='bx bx-radar'></i>
+                    <div>
+                        <strong>Analytika</strong>
+                        <span>Vidíš trendy, ne jen čísla.</span>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <i class='bx bx-target-lock'></i>
+                    <div>
+                        <strong>Kalkulačka Cílů</strong>
+                        <span>Spočítáme, co potřebuješ na jedničku.</span>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <i class='bx bx-ghost'></i>
+                    <div>
+                        <strong>Dark Mode</strong>
+                        <span>Design, který nebolí oči.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="landing-form-wrapper">
+            <div class="login-card glass-panel">
+                <div class="login-header">
+                    <h2>Vítejte zpět</h2>
+                    <p>Přihlas se údaji do Bakalářů</p>
+                </div>
+                
+                <form id="loginForm">
+                    <div class="input-group">
+                        <i class='bx bx-user'></i>
+                        <input type="text" id="username" placeholder="Login (např. Kuhry...)" required>
+                    </div>
+                    <div class="input-group">
+                        <i class='bx bx-lock-alt'></i>
+                        <input type="password" id="password" placeholder="Heslo" required>
+                    </div>
+                    
+                    <button type="submit" id="submitBtn">
+                        <span class="btn-text">Vstoupit do systému</span>
+                        <div class="loader" id="loader"></div>
+                    </button>
+                    
+                    <div id="errorMsg" class="error-msg"></div>
+                </form>
+
+                <div class="login-footer">
+                    <p>Data jsou bezpečně šifrována a ukládána pouze lokálně.</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="js/app.js"></script>
+    <script>
+        // Локальный скрипт для обработки именно этой формы
+        // (Хотя основная логика в app.js, здесь мы вешаем обработчик)
+        
+        // Если уже залогинен - кидаем внутрь сразу
+        if(localStorage.getItem('creds')) window.location.href = 'dashboard.html';
+
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const u = document.getElementById('username').value;
+            const p = document.getElementById('password').value;
+            const btnText = document.querySelector('.btn-text');
+            const loader = document.getElementById('loader');
+            const btn = document.querySelector('button');
+            const errorDiv = document.getElementById('errorMsg');
+
+            // UI Loading State
+            btnText.style.display = 'none';
+            loader.style.display = 'block';
+            btn.disabled = true;
+            errorDiv.innerText = "";
+
+            try {
+                const response = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username: u, password: p })
+                });
+                const data = await response.json();
+
+                if (data.success) {
+                    // Сохраняем и редиректим
+                    localStorage.setItem('creds', JSON.stringify({ u, p }));
+                    localStorage.setItem('grades_cache', JSON.stringify({
+                        timestamp: new Date(),
+                        parsed_grades: data.parsed_grades,
+                        subjects_meta: data.subjects_meta,
+                        settings: data.settings
+                    }));
+                    window.location.href = 'dashboard.html';
+                } else {
+                    errorDiv.innerText = "Chybné jméno nebo heslo.";
+                    // Shake animation effect
+                    const card = document.querySelector('.login-card');
+                    card.classList.add('shake');
+                    setTimeout(() => card.classList.remove('shake'), 500);
+                }
+            } catch (err) {
+                errorDiv.innerText = "Chyba připojení k serveru.";
+            } finally {
+                // Reset UI
+                btnText.style.display = 'block';
+                loader.style.display = 'none';
+                btn.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>

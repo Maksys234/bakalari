@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Bakaláři Pro</title>
+    
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/pages/dashboard.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    </head>
+<body>
+    <div id="app-layout">
+        <div id="nav-placeholder"></div>
+
+        <main class="content">
+            <header class="top-header">
+                <div class="header-titles">
+                    <h2>Přehled</h2>
+                    <p class="subtitle" id="lastUpdate">Načítání...</p>
+                </div>
+                <button class="refresh-btn-icon" onclick="loadLeaderboard()">
+                    <i class='bx bx-refresh'></i>
+                </button>
+            </header>
+
+            <div class="dashboard-grid">
+                
+                <div class="main-column">
+                    <div class="welcome-card">
+                        <h3>Vítej zpět! 👋</h3>
+                        <p>Tvoje aktuální statistiky vypadají slibně. Jen tak dál!</p>
+                        <div class="big-stats-row">
+                            <div class="b-stat">
+                                <span class="bs-label">Průměr</span>
+                                <span class="bs-val" id="dashAvg">—</span>
+                            </div>
+                            <div class="b-stat">
+                                <span class="bs-label">Známky</span>
+                                <span class="bs-val" id="dashCount">0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="widget-column">
+                    <div class="leaderboard-widget">
+                        <div class="widget-header">
+                            <h3>🏆 Top Studenti</h3>
+                            <button class="text-btn" onclick="openFullLeaderboard()">Zobrazit vše</button>
+                        </div>
+                        
+                        <div class="widget-list" id="miniLeaderboardList">
+                            <div class="loader-placeholder">Načítání...</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <div id="lbModal" class="modal hidden">
+        <div class="modal-content lb-modal-content">
+            <div class="modal-header">
+                <h2>Celkový žebříček</h2>
+                <span class="close-modal" onclick="closeFullLeaderboard()">&times;</span>
+            </div>
+            <div class="lb-list-full" id="fullLeaderboardList">
+                </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script src="js/pages/leaderboard.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            initPage('dashboard');
+            
+            // Заполняем левую карточку данными из кэша (мгновенно)
+            if(window.appData && window.appData.global_stats) {
+                document.getElementById('dashAvg').innerText = window.appData.global_stats.avg.toFixed(2);
+                document.getElementById('dashCount').innerText = window.appData.global_stats.count;
+            }
+
+            // Грузим лидерборд
+            loadLeaderboard();
+        });
+    </script>
+</body>
+</html>

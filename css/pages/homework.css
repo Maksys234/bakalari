@@ -1,0 +1,100 @@
+.hw-list {
+    display: flex; flex-direction: column; gap: 15px;
+    padding-bottom: 40px;
+}
+
+/* КАРТОЧКА ЗАДАНИЯ */
+.hw-card {
+    background: var(--bg-card);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 16px;
+    padding: 16px;
+    display: flex; gap: 15px;
+    cursor: pointer; transition: 0.2s;
+    position: relative; overflow: hidden;
+}
+
+.hw-card:hover {
+    transform: translateY(-2px);
+    background: rgba(255,255,255,0.08);
+}
+
+/* Статус выполнено */
+.hw-card.done {
+    opacity: 0.6;
+    border-color: rgba(34, 197, 94, 0.2);
+}
+.hw-card.done::after {
+    content: "HOTOVO";
+    position: absolute; top: 10px; right: -20px;
+    background: #22c55e; color: black; font-weight: 800; font-size: 0.6rem;
+    padding: 2px 20px; transform: rotate(45deg);
+}
+
+/* ЛЕВАЯ ЧАСТЬ (ДАТА + ПРЕДМЕТ) */
+.hw-left {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    min-width: 60px;
+    border-right: 1px solid rgba(255,255,255,0.05);
+    padding-right: 15px;
+}
+.hw-subject {
+    font-weight: 800; font-size: 1.1rem; color: white;
+}
+.hw-date {
+    font-size: 0.75rem; color: var(--text-muted); margin-top: 4px; text-align: center;
+}
+
+/* ПРАВАЯ ЧАСТЬ (ТЕКСТ) */
+.hw-body { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.hw-title {
+    font-size: 1rem; color: white; font-weight: 500;
+    margin-bottom: 5px;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.hw-deadline {
+    font-size: 0.8rem; color: #f87171; display: flex; align-items: center; gap: 5px;
+}
+
+/* МОДАЛКА */
+.hw-modal-content { max-width: 600px; }
+.hw-description-box {
+    background: rgba(0,0,0,0.2);
+    padding: 15px; border-radius: 10px;
+    margin-bottom: 20px;
+    color: var(--text-main);
+    line-height: 1.5;
+    max-height: 300px; overflow-y: auto;
+}
+.hw-attachments a {
+    display: block; padding: 10px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 8px; margin-bottom: 5px;
+    color: #60a5fa; text-decoration: none;
+    transition: 0.2s;
+}
+.hw-attachments a:hover { background: rgba(255,255,255,0.1); }
+/* ... (Остальные стили оставляем) ... */
+
+/* CONTROLS */
+.hw-controls {
+    display: flex; justify-content: center; margin-bottom: 20px;
+}
+.segmented-control {
+    background: rgba(255,255,255,0.05);
+    padding: 4px; border-radius: 12px; display: flex; gap: 5px;
+}
+.seg-btn {
+    background: transparent; border: none;
+    color: var(--text-muted); padding: 8px 16px;
+    border-radius: 8px; cursor: pointer; font-weight: 600; transition: 0.2s;
+}
+.seg-btn.active {
+    background: var(--bg-card); color: white;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+/* Скрываем старые задачи анимацией (опционально) */
+.hw-card.hidden-task {
+    display: none;
+}

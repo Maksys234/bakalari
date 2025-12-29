@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rozvrh | Bakaláři Pro</title>
+    
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/pages/timetable.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+<body>
+    <div id="app-layout">
+        <div id="nav-placeholder"></div>
+
+        <main class="content">
+            <header class="top-header">
+                <h2>Rozvrh hodin</h2>
+                <div class="header-actions">
+                     <button class="refresh-btn-icon" onclick="loadTimetable()">
+                        <i class='bx bx-refresh'></i>
+                    </button>
+                </div>
+            </header>
+
+            <div class="timetable-controls">
+                <div class="segmented-control">
+                    <button class="seg-btn active" onclick="switchMode('current', this)">Tento týden</button>
+                    <button class="seg-btn" onclick="switchMode('next', this)">Příští</button>
+                    <button class="seg-btn" onclick="switchMode('perm', this)">Stálý</button>
+                </div>
+            </div>
+
+            <div class="timetable-wrapper">
+                <div class="timetable-container" id="timetableGrid">
+                    <div class="loader-placeholder">Načítání rozvrhu...</div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <div id="lessonModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header-row">
+                <h2 id="modalSubject">Matematika</h2>
+                <span class="close-modal">&times;</span>
+            </div>
+            
+            <div class="modal-body">
+                <div class="modal-detail-row">
+                    <div class="icon-box"><i class='bx bx-user'></i></div>
+                    <div class="detail-text">
+                        <small>Učitel</small>
+                        <span id="modalTeacher">Mgr. Novák</span>
+                    </div>
+                </div>
+                <div class="modal-detail-row">
+                    <div class="icon-box"><i class='bx bx-map'></i></div>
+                    <div class="detail-text">
+                        <small>Místnost</small>
+                        <span id="modalRoom">302</span>
+                    </div>
+                </div>
+                <div class="modal-detail-row">
+                    <div class="icon-box"><i class='bx bx-time'></i></div>
+                    <div class="detail-text">
+                        <small>Čas / Info</small>
+                        <span id="modalTime">8:00 - 8:45</span>
+                    </div>
+                </div>
+                <div class="modal-detail-row">
+                    <div class="icon-box"><i class='bx bx-info-circle'></i></div>
+                    <div class="detail-text">
+                        <small>Téma</small>
+                        <span id="modalTopic">Bez tématu</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script src="js/pages/timetable.js"></script>
+</body>
+</html>

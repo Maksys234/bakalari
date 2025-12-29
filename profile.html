@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil | Bakaláři Pro</title>
+    
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/pages/profile.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+<body>
+    <div id="app-layout">
+        <div id="nav-placeholder"></div>
+
+        <main class="content">
+            <header class="top-header">
+                <h2>Můj Profil</h2>
+            </header>
+
+            <div class="profile-container">
+                
+                <div class="profile-header-card">
+                    <div class="avatar-circle" id="userAvatar">ST</div>
+                    <div class="profile-info">
+                        <h3 id="userName">Student</h3>
+                        <span class="profile-badge">Načítání...</span>
+                    </div>
+                </div>
+
+                <div class="stats-row">
+                    <div class="stat-box">
+                        <span class="stat-value" id="totalAvg">—</span>
+                        <span class="stat-label">Celkový průměr</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-value" id="totalGradesCount">0</span>
+                        <span class="stat-label">Počet známek</span>
+                    </div>
+                </div>
+
+                <div class="divider"></div>
+
+                <div class="settings-group">
+                    <h3>Nastavení aplikace</h3>
+
+                    <div class="leaderboard-card-ui">
+                        <div class="lb-ui-header">
+                            <div class="lb-icon-box">
+                                <i class='bx bx-trophy'></i>
+                            </div>
+                            <div class="lb-text">
+                                <h4>Školní Žebříček</h4>
+                                <p>Porovnej své výsledky s ostatními</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="publicProfileToggle" onchange="togglePublicProfile()">
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
+
+                        <div class="lb-ui-body" id="nicknameSection" style="display:none;">
+                            <div class="input-line">
+                                <i class='bx bx-user-pin'></i>
+                                <input type="text" id="nicknameInput" placeholder="Vymysli si přezdívku (volitelné)" maxlength="15">
+                                <button class="icon-btn" onclick="saveNickname()" title="Uložit">
+                                    <i class='bx bx-save'></i>
+                                </button>
+                            </div>
+                            <div class="preview-line">
+                                <small>V žebříčku budeš vidět jako:</small>
+                                <div class="live-preview-badge">
+                                    <span class="preview-class" id="previewClass">??</span>
+                                    <span class="preview-name" id="previewName">Student</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="action-btn danger-btn" onclick="clearCache()">
+                        <i class='bx bx-trash'></i> Vymazat mezipaměť
+                    </button>
+                    
+                    <button class="action-btn logout-btn" onclick="logout()">
+                        <i class='bx bx-log-out'></i> Odhlásit se
+                    </button>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script src="js/pages/profile.js"></script>
+</body>
+</html>

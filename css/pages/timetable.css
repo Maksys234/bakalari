@@ -1,0 +1,138 @@
+/* --- CONTROLS --- */
+.timetable-controls {
+    display: flex; justify-content: center; margin-bottom: 25px;
+}
+.segmented-control {
+    background: rgba(255,255,255,0.05);
+    padding: 4px; border-radius: 14px;
+    display: flex; gap: 5px;
+}
+.seg-btn {
+    background: transparent; border: none;
+    color: var(--text-muted); padding: 10px 20px;
+    border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 0.9rem;
+    transition: 0.2s;
+}
+.seg-btn.active {
+    background: var(--bg-card); color: white;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* --- GRID SYSTEM --- */
+.timetable-wrapper {
+    /* Обертка для скролла */
+    overflow-x: auto;
+    padding-bottom: 40px; /* Место для тени при скролле */
+    margin: 0 -20px; /* Чтобы скролл был от края до края экрана на мобилках */
+    padding-left: 20px; padding-right: 20px;
+    scrollbar-width: thin;
+}
+
+/* СТРОКА (GRID) */
+.tt-row {
+    display: grid;
+    /* 1 колонка Дня (70px) + 15 колонок Уроков (по 110px) */
+    grid-template-columns: 70px repeat(15, 110px); 
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+/* ШАПКА (ВРЕМЯ) */
+.header-row {
+    margin-bottom: 15px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    padding-bottom: 10px;
+}
+
+.tt-corner { position: sticky; left: 0; z-index: 20; } /* Пустой угол */
+
+.tt-header-cell {
+    text-align: center;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    opacity: 0.8;
+}
+.h-num { font-size: 1.2rem; font-weight: 800; color: white; display: block; }
+.h-time { font-size: 0.65rem; color: var(--text-muted); font-family: monospace; letter-spacing: -0.5px; margin-top: 2px;}
+
+/* ДНИ (Sticky Column) */
+.tt-day-header {
+    position: sticky;
+    left: 0;
+    z-index: 10;
+    
+    background: rgba(30, 41, 59, 0.95); /* Цвет фона карточки */
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    height: 90px;
+    box-shadow: 4px 0 10px rgba(0,0,0,0.2);
+}
+.d-name { font-size: 1.1rem; font-weight: 800; color: white; text-transform: uppercase; }
+.d-date { font-size: 0.75rem; color: var(--text-muted); font-weight: 600; margin-top: 4px; }
+
+/* УРОКИ (Карточки) */
+.tt-lesson {
+    height: 90px;
+    background: var(--bg-card);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 14px;
+    padding: 8px;
+    
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    text-align: center;
+    
+    cursor: pointer; position: relative; overflow: hidden;
+    transition: all 0.2s ease;
+}
+.tt-lesson:hover {
+    transform: translateY(-4px);
+    background: rgba(255,255,255,0.08);
+    border-color: rgba(255,255,255,0.2);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.l-subj { font-weight: 800; font-size: 0.95rem; color: white; line-height: 1.2; margin-bottom: 6px; }
+.l-room { 
+    font-size: 0.75rem; font-weight: 700; color: #60a5fa; 
+    background: rgba(96, 165, 250, 0.1); padding: 2px 6px; border-radius: 6px;
+}
+
+/* СТАТУСЫ */
+/* Пусто */
+.tt-lesson.empty {
+    background: transparent;
+    border: 1px dashed rgba(255,255,255,0.04);
+    cursor: default;
+}
+.tt-lesson.empty:hover { transform: none; box-shadow: none; border-color: rgba(255,255,255,0.04); }
+
+/* Замена (Розовый) */
+.tt-lesson.substitution {
+    background: rgba(236, 72, 153, 0.05);
+    border-color: rgba(236, 72, 153, 0.4);
+}
+.tt-lesson.substitution .l-room { color: #f472b6; background: rgba(236, 72, 153, 0.15); }
+
+/* Праздник (Зеленый на весь ряд) */
+.tt-lesson.event-full {
+    grid-column: 2 / -1; /* Растянуть со 2-й колонки до конца */
+    background: linear-gradient(90deg, rgba(34, 197, 94, 0.1), transparent);
+    border: 1px solid rgba(34, 197, 94, 0.3);
+    align-items: flex-start; padding-left: 25px;
+    cursor: default;
+}
+.tt-lesson.event-full:hover { transform: none; box-shadow: none; }
+.tt-lesson.event-full .l-subj { font-size: 1.1rem; color: #4ade80; }
+
+/* MODAL STYLES */
+.modal-header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 15px; }
+.modal-header-row h2 { margin: 0; font-size: 1.5rem; }
+.close-modal { font-size: 2rem; cursor: pointer; color: var(--text-muted); }
+
+.modal-detail-row { display: flex; align-items: center; gap: 15px; margin-bottom: 15px; }
+.icon-box { width: 40px; height: 40px; background: rgba(255,255,255,0.05); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; color: var(--primary); }
+.detail-text { display: flex; flex-direction: column; }
+.detail-text small { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; }
+.detail-text span { font-size: 1rem; font-weight: 600; color: white; }
